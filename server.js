@@ -2,13 +2,17 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const connectDB = require("./database");
+const dns = require("dns");
 const rateLimit = require("express-rate-limit");
 const memberRoutes = require("./routes/memberRoutes");
 const trainerRoutes = require("./routes/trainerRoutes");
 const trainingRoutes = require("./routes/trainingRoutes");
 const contactRoutes = require("./routes/contactRoutes");
+const moongose = require("mongoose");
 
 dotenv.config();
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const app = express();
 
